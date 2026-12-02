@@ -4,6 +4,17 @@ Chosen version: V5, the best risk-adjusted of V1–V5 on the full dev
 window (local replay harness): net PnL +$10.72, maxDD 0.44%, 8
 trades, win 66.7%, profit factor 17.81, fee-x2 PnL +$8.19. See
 BACKTEST.md for the full comparison and the selection rationale.
+
+Official grade-local (dev window, commit e324b77, --driver process,
+Python 3.13): net PnL +$10.722088, maxDD 0.4377%, 8 trades, win
+66.7%, fees $2.528330, fee-x2 PnL +$8.184072, result_sha256
+7f923839ad6ee68224a4a5547873332a10a9f7db940e067ee3cedf4da3e26963.
+Matches the local harness to the micro-USDC on every metric; the
+only grade mismatch listed is the local node version (v24.22.1 vs
+the server grader's v26.13.1), which moves result_sha256, not the
+score. Dev gate (PnL > $0) PASSES. Race-guardrail check on dev:
+trades_ok false (8 < 20) — see BACKTEST.md for why no version
+reaches 20 trades on this window.
 The versioned source is versions/v5.py; this file is that strategy
 as the entrypoint.
 

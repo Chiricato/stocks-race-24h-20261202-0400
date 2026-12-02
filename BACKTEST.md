@@ -168,5 +168,38 @@ bots' eagerness. Measured facts:
 
 ## Official grade-local (main.py, HEAD)
 
-Recorded after the grade run — see STATE and the commit message.
-Harness-local V5: net PnL +$10.72, 8 trades, maxDD 0.44%.
+Run 2026-12-02 ~10:35 +07 from the kit dir
+(`TMPDIR=/home/hatch/tmp node cli/makefun.mjs grade-local --kit .
+--bot <repo> --driver process --json`, python3.13 on PATH).
+Commit e324b77, `bot.dirty: false`, status finished, valid true,
+error null, l1 reproduced true.
+
+- net PnL **+$10.722088** (10,722,088 quote units), return
+  +1.0722%, maxDD **0.4377%**, win rate 66.7%, **trades 8**,
+  rejected 0, distinct symbols 3, fees $2.528330.
+- Per-symbol (official): NVDAX +$10.889750 (4 trades), QQQX
+  −$0.637680 (2), SPYX $0.00 (0), TSLAX +$0.470018 (2) — identical
+  to the local harness to the micro-USDC.
+- Fee-x2 (official cost sensitivity): **+$8.184072** vs local
+  +$8.186436 (difference $0.002 — rounding in the doubled-fee
+  fill path, immaterial).
+- 90% bootstrap interval: −$1.28 to +$22.72.
+- `result_sha256`:
+  `7f923839ad6ee68224a4a5547873332a10a9f7db940e067ee3cedf4da3e26963`
+  (`action_log_sha256` differs from the local harness's because the
+  official hello/sequencing differs; every score metric matches
+  exactly, and the grade's own `mismatches` list holds only the
+  local node version note — v24.22.1 here vs the server grader's
+  v26.13.1 — which moves result_sha256, not the score).
+- Constraints on dev: min_trades 20 → `trades_ok: false`,
+  `drawdown_ok: true`, `symbols_ok: true`, `compliant: false`.
+  That is the *race* guardrail evaluated on the dev window: the
+  dev gate itself is only net PnL > $0, which **PASSES**. The
+  8 < 20 trade count on this window is the documented edge-
+  inventory limit (see "Why no version reaches 20 trades").
+- No-transcript eligibility reasons in this local run are expected
+  (`no_transcripts`, `coverage_below_gate`, `cost_unpriced`):
+  transcripts are bundled at submission time by the coordinator.
+- A post-grade docstring-only revision of main.py (recording the
+  grade above) was verified behavior-neutral: local harness action
+  log identical, PnL +$10.722088 unchanged.
