@@ -58,6 +58,7 @@ SYMBOLS = [
     ("TSLAX", "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB"),
 ]
 STEP_MS = 60_000
+FILLS_OUT = None
 
 
 def value(qty, price, price_scale, qty_scale):
@@ -445,6 +446,9 @@ def run_once(bot_cmd, bars, start_ms, n_bars):
     finally:
         bot.close()
     action_hash = hashlib.sha256(b"\n".join(bot.replies)).hexdigest()
+    if FILLS_OUT:
+        with open(FILLS_OUT, "w") as f:
+            json.dump({"fills": fills_log, "flatten": flatten_fills}, f)
     return _metrics(start_ms, cash, equity_pts, fills_log, flatten_fills,
                     rejected, round_trips, per_symbol, action_hash,
                     "".join(bot.err_lines))
@@ -530,7 +534,16 @@ def main():
     ap.add_argument("--twice", action="store_true",
                     help="run the bot twice and compare action logs")
     ap.add_argument("--label", default=None)
+    ap.add_argument("--fee-bps", type=int, default=FEE_BPS,
+                    help="override fee_bps (default 10; use 20 for fee-x2 sensitivity)")
+    ap.add_argument("--slip-bps", type=int, default=SLIP_BPS,
+                    help="override slippage_bps (default 5)")
+    ap.add_argument("--fills-out", default=None,
+                    help="write fill log JSON (fills + flatten) for diagnostics")
     args = ap.parse_args()
+    globals()["FEE_BPS"] = args.fee_bps
+    globals()["SLIP_BPS"] = args.slip_bps
+    globals()["FILLS_OUT"] = args.fills_out
     bars, start_ms = load_bars(args.kit)
     n_bars = len(bars["NVDAX"])
     cmd = shlex.split(args.bot)
