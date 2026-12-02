@@ -63,7 +63,49 @@ V1: NVDAX −$29.90, QQQX −$21.36, SPYX −$19.06, TSLAX −$23.81.
 V2: NVDAX −$25.91, QQQX −$18.46, SPYX −$18.85, TSLAX −$20.00.
 Losses are spread across all four assets — no single-asset problem.
 
-## Reading
+## Part 2: V3–V5 (full dev window + fee-x2 + walk-forward)
+
+| bot | net PnL | maxDD | trades | trips | win% | PF | fees | fee-x2 |
+|---|---|---|---|---|---|---|---|---|
+| **V3 Ranking 2h** | **+$9.50** | 0.99% | 8 | 4 | 50.0% | 4.45 | $3.02 | +$6.47 |
+| **V4 Slow+MR+ATR** | **−$16.23** | 1.69% | 28 | 14 | 21.4% | 0.06 | $8.94 | −$25.02 |
+| **V5 Hybrid (CHOSEN)** | **+$10.72** | **0.44%** | 8 | 3 | 66.7% | **17.81** | **$2.53** | **+$8.19** |
+| V5 RB60/H42 | +$3.22 | 1.37% | 12 | 5 | 40.0% | 1.32 | $4.54 | −$1.29 |
+| V5 RB60/H60 | +$8.27 | 0.87% | 10 | 4 | 50.0% | 2.64 | $3.54 | — |
+| V5 RB30/H42 | +$6.53 | 1.24% | 12 | 5 | 40.0% | 1.74 | $4.55 | +$2.01 |
+| V5 RB30/H60 | +$10.79 | 0.82% | 10 | 4 | 50.0% | 3.38 | $3.55 | +$7.25 |
+
+V5 = V3 ranking/2h rebalance/42bp hurdle/ATR trailing stop + V4
+vol filter (25–150 bps realized vol, excludes QQQX/SPYX noise) +
+partial take-profits (1/3 at +2.00%, 1/2 of rest at +2.75%).
+Dropped after measurement: V4 slow EMA100 trend (enters the NVDAX
+run at bar 480, near the top; trend-only −$8.30) and V4 mean
+reversion (70/70 target/stop vs 42 bps cost needs 80% win rate,
+got ~20%; MR-only −$7.93; offline dip screen 22/24 variants lose).
+
+Trades per 4h slice: V3 [0,1,3,4,0,0]; V4 [4,0,6,6,6,6];
+V5 [0,3,1,4,0,0]; V5 RB60/H42 [0,3,2,3,2,2]; V5 RB30/H60
+[0,3,2,3,0,2]. Slice 0 empty for all V3/V5 variants (flat first
+4h, no setup clears the hurdle).
+
+Walk-forward blocks: V3 [0.00, +9.66, −0.17, 0.00];
+V4 [−0.62, −5.48, −2.28, −7.85];
+V5 [0.00, +10.89, −0.17, 0.00] (worst block −$0.17);
+V5 RB30/H60 [+2.10, +11.80, +0.60, −3.70].
+
+Per-symbol PnL: V3 NVDAX +$11.78 / QQQX −$2.75 / TSLAX +$0.47;
+V4 NVDAX −$9.14 / TSLAX −$7.09; V5 NVDAX +$10.89 (4 trades:
+buy 361, TP1 368, TP2 431, trailing exit 483) / QQQX −$0.64 /
+TSLAX +$0.47, SPYX $0.00 everywhere in V3–V5.
+
+**Trade-count caveat (measured, not assumed): no version reaches
+20 trades on this window (best 12, and that variant fails fee-x2).
+The window holds ~5 qualifying setups; average forward move after
+a momentum signal (+12–33 bps) is below the ~42 bps round-trip
+cost. V5 passes the actual dev gate (PnL > $0) with the best
+risk-adjusted numbers (lowest maxDD 0.44%, highest PF 17.81, best
+fee-x2 +$8.19, no losing walk-forward block worse than −$0.17).
+Full reasoning: `BACKTEST.md`.
 
 - 1-min bars are mostly noise (QQQX/SPYX sd 1–2 bps/min, 774–994 flat
   bars of 1440). A round trip costs ~42 bps, so a signal must catch a
