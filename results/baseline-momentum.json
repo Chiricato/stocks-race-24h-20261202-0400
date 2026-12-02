@@ -1,0 +1,73 @@
+{
+ "net_pnl_usdc": -36.404612,
+ "final_cash_usdc": 963.595388,
+ "max_dd_pct": 3.8265477897223796,
+ "trades": 75,
+ "round_trips": 39,
+ "win_rate_pct": 12.820512820512821,
+ "profit_factor": 0.3185069082570606,
+ "avg_profit_per_trip_usdc": -0.9334515897435898,
+ "fees_usdc": 25.400042,
+ "trades_per_4h_slice": [
+  15,
+  12,
+  18,
+  10,
+  10,
+  10
+ ],
+ "blocks_6h": [
+  {
+   "block": 0,
+   "pnl_usdc": -12.673924,
+   "trades": 21
+  },
+  {
+   "block": 1,
+   "pnl_usdc": 3.623217,
+   "trades": 24
+  },
+  {
+   "block": 2,
+   "pnl_usdc": -9.022564,
+   "trades": 16
+  },
+  {
+   "block": 3,
+   "pnl_usdc": -16.560175,
+   "trades": 14
+  }
+ ],
+ "rejected": {},
+ "per_symbol": {
+  "NVDAX": {
+   "pnl_usdc": -11.865549,
+   "trades": 28,
+   "fees_usdc": 9.065658
+  },
+  "QQQX": {
+   "pnl_usdc": -0.245188,
+   "trades": 3,
+   "fees_usdc": 1.330736
+  },
+  "SPYX": {
+   "pnl_usdc": -16.171131,
+   "trades": 25,
+   "fees_usdc": 8.440481
+  },
+  "TSLAX": {
+   "pnl_usdc": -8.122744,
+   "trades": 19,
+   "fees_usdc": 6.563167
+  }
+ },
+ "action_log_sha256": "7db3568a05afd9d3feda9ea05fbefa09417920b6b1a944e4529241a04253ebbf",
+ "stderr_tail": "(node:34937) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/hatch/workspace/makefun/kit-download/fresh/stocks-race-24h-20261202-0400-kit/stocks-race-24h-20261202-0400-kit/baselines/momentum/main.ts is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /home/hatch/workspace/makefun/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)\n",
+ "dev_gate_pass": false,
+ "guardrail_pass": true,
+ "label": "momentum",
+ "bot": "node /home/hatch/workspace/makefun/kit-download/fresh/stocks-race-24h-20261202-0400-kit/stocks-race-24h-20261202-0400-kit/baselines/momentum/main.ts",
+ "deterministic": true,
+ "second_run_sha256": "7db3568a05afd9d3feda9ea05fbefa09417920b6b1a944e4529241a04253ebbf",
+ "second_run_pnl_usdc": -36.404612
+}
