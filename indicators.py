@@ -41,6 +41,7 @@ class Series:
         self.ema9 = Ema(9)
         self.ema21 = Ema(21)
         self.ema50 = Ema(50)
+        self.ema100 = Ema(100)
         self.prev_close = None
         self._rsi_first = []
         self._rsi_gain = None
@@ -63,6 +64,7 @@ class Series:
         self.ema9.push(c)
         self.ema21.push(c)
         self.ema50.push(c)
+        self.ema100.push(c)
         # RSI (Wilder, 14 changes).
         if self.prev_close is not None:
             change = c - self.prev_close
@@ -114,6 +116,13 @@ class Series:
         if a is None or b is None or c is None:
             return False
         return a > b > c
+
+    def slow_trend(self):
+        """EMA21 > EMA50 > EMA100 (all seeded): the slow-trend filter."""
+        b, c, d = self.ema21.value, self.ema50.value, self.ema100.value
+        if b is None or c is None or d is None:
+            return False
+        return b > c > d
 
     def momentum(self, n):
         """Trailing n-bar return (close / close[n bars ago] - 1), or None."""
