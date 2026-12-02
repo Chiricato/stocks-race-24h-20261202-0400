@@ -1,0 +1,71 @@
+{
+ "net_pnl_usdc": 6.531049,
+ "final_cash_usdc": 1006.531049,
+ "max_dd_pct": 1.2377069047670952,
+ "trades": 12,
+ "round_trips": 5,
+ "win_rate_pct": 40.0,
+ "profit_factor": 1.7435350448741835,
+ "avg_profit_per_trip_usdc": 1.3062098,
+ "fees_usdc": 4.552364,
+ "trades_per_4h_slice": [
+  0,
+  3,
+  2,
+  3,
+  2,
+  2
+ ],
+ "blocks_6h": [
+  {
+   "block": 0,
+   "pnl_usdc": 2.057669,
+   "trades": 1
+  },
+  {
+   "block": 1,
+   "pnl_usdc": 11.831822,
+   "trades": 4
+  },
+  {
+   "block": 2,
+   "pnl_usdc": -2.012228,
+   "trades": 4
+  },
+  {
+   "block": 3,
+   "pnl_usdc": -5.346214,
+   "trades": 3
+  }
+ ],
+ "rejected": {},
+ "per_symbol": {
+  "NVDAX": {
+   "pnl_usdc": 9.187645,
+   "trades": 6,
+   "fees_usdc": 2.020431
+  },
+  "QQQX": {
+   "pnl_usdc": -0.813298,
+   "trades": 2,
+   "fees_usdc": 0.505377
+  },
+  "SPYX": {
+   "pnl_usdc": 0.0,
+   "trades": 0,
+   "fees_usdc": 0.0
+  },
+  "TSLAX": {
+   "pnl_usdc": -1.843298,
+   "trades": 4,
+   "fees_usdc": 2.026556
+  }
+ },
+ "action_log_sha256": "3dd573e0b09b6531e802229142a34230be6aef84fd956a8139cff3b22917e31f",
+ "stderr_tail": "",
+ "dev_gate_pass": true,
+ "guardrail_pass": false,
+ "label": "v5-rb30-h0.0042",
+ "bot": "python3 versions/v5.py",
+ "deterministic": null
+}
